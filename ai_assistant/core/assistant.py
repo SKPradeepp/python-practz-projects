@@ -136,7 +136,7 @@ def process_command(command):
 
         if filename:
 
-            path = find_file(filename, "C:\\Users\\Pradeepp")
+            path = find_file(filename, "C:\\Users\\ASUS")
 
             if path:
                 return f"Found!\n{path}"
@@ -145,4 +145,4 @@ def process_command(command):
 
         return "Which file should I search for?"
 
-    return "Sorry, I don't understand that yet."
+    return ask_ai(og_command)

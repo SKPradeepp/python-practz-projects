@@ -1,40 +1,18 @@
-import requests
-
-API_KEY = "YOUR_OPENROUTER_API_KEY"
-
-URL = "https://openrouter.ai/api/v1/chat/completions"
+import ollama
 
 
 def ask_ai(prompt):
-
-    headers = {
-        "Authorization": f"Bearer {API_KEY}",
-        "Content-Type": "application/json"
-    }
-
-    data = {
-        "model": "mistralai/mistral-7b-instruct",
-        "messages": [
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
-    }
-
     try:
-
-        response = requests.post(
-            URL,
-            headers=headers,
-            json=data,
-            timeout=30
+        response = ollama.chat(
+            model="llama3.2",
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt,
+                }
+            ],
         )
+        return response["message"]["content"]
 
-        result = response.json()
-
-        return result["choices"][0]["message"]["content"]
-
-    except Exception:
-
-        return "Sorry, I couldn't connect to the AI."
+    except Exception as e:
+        return f"Sorry, I couldn't connect to Ollama: {e}"
